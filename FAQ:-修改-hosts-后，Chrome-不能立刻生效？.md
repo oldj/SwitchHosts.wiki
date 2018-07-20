@@ -37,4 +37,4 @@ sudo -S killall -HUP mDNSResponder
 ```sh
 for i in `ifconfig | grep ": flags=" | sed -E 's/(.*): .*/\1/g'`; do sudo ifconfig $i down; sudo ifconfig $i up; done
 ```
-不过这个命令有点过于霸道，可能会影响到系统中正在运行的其他程序，比如微信掉线重连等。
+不过这个命令有点过于霸道，相当于直接断开 wifi 等再重新连接，可能会影响到系统中正在运行的其他程序。
