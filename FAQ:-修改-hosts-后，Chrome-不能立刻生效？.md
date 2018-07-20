@@ -9,6 +9,11 @@
 ### 方案一：手动刷新 Chrome 缓存
 
 Chrome 可以访问 `chrome://net-internals/`，点击右上角下拉菜单中的 `Flush sockets` ，一般可以马上生效。
+
+如下图：
+
+![image](https://cloud.githubusercontent.com/assets/416130/24230644/1683c86c-0fbb-11e7-9b08-3a4d8d637bb4.png)
+
 参见 [#160](https://github.com/oldj/SwitchHosts/issues/160)。
 
 ### 方案二：断开网络再重连
