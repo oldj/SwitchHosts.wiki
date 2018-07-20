@@ -18,7 +18,7 @@ Chrome 可以访问 `chrome://net-internals/`，点击右上角下拉菜单中�
 
 ### 方案二：断开网络再重连
 
-以 macOS 为例，可以在终端执行以下命令：
+网络断开并重连后，Chrome 会自动刷新 DNS 缓存。以 macOS 为例，可以在终端执行以下命令：
 
 ```sh
 sudo -S killall -HUP mDNSResponder
@@ -31,3 +31,10 @@ sudo -S killall -HUP mDNSResponder
 需要将红框中的 `123456` 换成你的 sudo 密码。
 
 **注意：** 这只是一个示例，【自定义命令】中的内容会以**明文**的方式保存在你的硬盘上，如果其中包含 sudo 密码，存在一定风险，实践中建议尽量避免。
+
+另外，如果上面的命令对你无效，也可以试试更激进的：
+
+```sh
+for i in `ifconfig | grep ": flags=" | sed -E 's/(.*): .*/\1/g'`; do sudo ifconfig $i down; sudo ifconfig $i up; done
+```
+不过这个命令有点过于霸道，可能会影响到系统中正在运行的其他程序，比如微信掉线重连等。
