@@ -1,0 +1,20 @@
+### 问题：
+安装过程出现：Client network socket disconnected before secure TLS connection was established
+
+
+### 解答：
+>味道不好那就换一家。
+
+任何网络因素造成的调味品（蜜汁）问题优先尝试换个镜像（源），别怕出错，请多搜索提高准确率很重要。
+
+
+### 尝试解决
+```sh
+$ npm config set registry https://registry.npm.taobao.org
+$ npm config set disturl https://npm.taobao.org/dist
+$ npm config set electron_mirror https://npm.taobao.org/mirrors/electron/
+```
+
+
+### 附加信息
+[SwitchHosts#518](https://github.com/oldj/SwitchHosts/issues/518)
