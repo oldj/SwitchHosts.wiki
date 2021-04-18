@@ -14,5 +14,5 @@ Windows 下以管理员权限运行，仍然不能修改 hosts？
 2. 系统保护。
 
 已知部分 Windows 版本（如 Windows 10 创意者版）会将 hosts 文件默认设为隐藏，限制编辑。
-可将原来的 hosts 文件删除，然后自己用编辑器建一个新文件。
+可取消原来的 hosts 文件的只读属性，如果仍然无法写入，可在右键菜单中为当前用户添加编辑权限。
 参见 [#189](https://github.com/oldj/SwitchHosts/issues/189#issuecomment-316662761)。
